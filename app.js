@@ -13,12 +13,13 @@ app.use(express.static(path.join(__dirname, "public"))); // Rend le dossier publ
 /* =====================================
 CONNEXION SQLITE
 ===================================== */
-// En local : carrefour.db à la racine du projet
-// Sur Render : DB_PATH=/var/data/carrefour.db
-const dbPath = process.env.DB_PATH ? path.resolve(__dirname, process.env.DB_PATH) : path.join(__dirname, "Carrefour.db");
+// Par défaut : fichier "Carrefour" à la racine du projet (envoyé avec le code sur Render)
+// Possible de le changer avec la variable DB_PATH
+const dbPath = process.env.DB_PATH ? path.resolve(__dirname, process.env.DB_PATH) : path.join(__dirname, "Carrefour");
 // Détermine le chemin de la base selon l'environnement
 console.log("Base SQLite :", dbPath); // Affiche le chemin de la base utilisée
-const db = new sqlite3.Database(dbPath, (err) => { // Ouverture de la connexion à la base SQLite
+// OPEN_READWRITE sans OPEN_CREATE : erreur si le fichier n'existe pas (au lieu de créer une base vide)
+const db = new sqlite3.Database(dbPath, sqlite3.OPEN_READWRITE, (err) => { // Ouverture de la connexion à la base SQLite
 if (err) {
 console.error("Erreur connexion SQLite :", err.message); // Affiche une erreur en cas d'échec
 } else {
