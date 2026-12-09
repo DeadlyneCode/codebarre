@@ -15,7 +15,7 @@ CONNEXION SQLITE
 ===================================== */
 // En local : carrefour.db à la racine du projet
 // Sur Render : DB_PATH=/var/data/carrefour.db
-const dbPath = process.env.DB_PATH ? path.resolve(__dirname, process.env.DB_PATH) : path.join(__dirname, "carrefour.db");
+const dbPath = process.env.DB_PATH ? path.resolve(__dirname, process.env.DB_PATH) : path.join(__dirname, "Carrefour.db");
 // Détermine le chemin de la base selon l'environnement
 console.log("Base SQLite :", dbPath); // Affiche le chemin de la base utilisée
 const db = new sqlite3.Database(dbPath, (err) => { // Ouverture de la connexion à la base SQLite
